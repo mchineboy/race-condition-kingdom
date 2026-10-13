@@ -290,14 +290,14 @@ Without `RESEND_API_KEY`, those routes return 404 and the login page tells
 players to contact the operator.
 
 1. Create a Resend account and API key (`re_…`).
-2. Add domain `mail.sid64.quest` in Resend. Disable open and click tracking for transactional mail.
+2. Add domain `sid64.quest` in Resend. Disable open and click tracking for transactional mail.
 3. Publish the DNS records Resend shows (DKIM CNAMEs and related SPF/verification records) at the `sid64.quest` registrar.
 4. Wait until the domain is verified; send a dashboard test message.
 5. On the Pi, edit mode-600 `/srv/rck/.env` and set:
 
 ```bash
 RESEND_API_KEY=re_…
-MAIL_FROM=SID64 Quest <noreply@mail.sid64.quest>
+MAIL_FROM=SID64 Quest <noreply@sid64.quest>
 ```
 
 6. Restart auth (`docker compose up -d auth` from `/srv/rck`, or the usual systemd unit). Confirm https://sid64.quest/login links to `/forgot`, request a reset for a test account, and complete `/reset`.
